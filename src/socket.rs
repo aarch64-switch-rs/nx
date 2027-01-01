@@ -1245,7 +1245,7 @@ pub mod net {
                     1000 + errno.cast_unsigned(),
                 ));
             };
-            Err(rc::ResultNotInitialized::make())
+            Ok(Self(socket))
         }
 
         fn connect_impl(destination: SocketAddrRepr) -> Result<Self> {
